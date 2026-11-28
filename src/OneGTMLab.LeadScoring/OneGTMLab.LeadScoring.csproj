@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RollForward>Major</RollForward>
+    <Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>leadscore</ToolCommandName>
+    <PackageId>OneGTMLab.LeadScoring</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>OneGTMLab</Authors>
+    <Company>OneGTMLab</Company>
+    <Description>Points-based lead scoring for B2B teams: write rules such as "title:contains:vp:20", pass a lead, get the score and the A, B or C band. .NET library and the leadscore command. Offline, no dependencies.</Description>
+    <PackageTags>lead-scoring;sales;marketing;b2b;gtm;onegtmlab</PackageTags>
+    <PackageProjectUrl>https://www.onegtmlab.dev/glossary/lead-scoring</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/jaizendra-netizen/lead-score-calculator-dotnet</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <Copyright>Copyright (c) 2026 OneGTMLab</Copyright>
+  </PropertyGroup>
+  <ItemGroup><None Include="..\..\README.md" Pack="true" PackagePath="\" /></ItemGroup>
+</Project>
