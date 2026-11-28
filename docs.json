@@ -1,0 +1,10 @@
+{
+  "name": "lead-score-calculator-dotnet",
+  "description": "Points-based lead scoring for B2B teams: .NET library and leadscore command (rules in, score and A/B/C band out), MIT",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lead-score-calculator-dotnet | OneGTMLab</title>
+<meta name="description" content="Points-based lead scoring for B2B teams: .NET library and leadscore command (rules in, score and A/B/C band out), MIT">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1 dir="auto">lead-score-calculator-dotnet</h1>
+<p dir="auto">A small .NET library and command-line tool for points-based <a href="https://www.onegtmlab.dev/glossary/lead-scoring">lead scoring</a>:<br>
+write one rule per line, pass a lead, get the total and an A, B or C band, plus the rules that fired. Offline, no dependencies.<br>
+Built by <a href="https://www.onegtmlab.dev/glossary/lead-scoring">OneGTMLab</a> (GTM engineering for B2B teams).</p>
+<h2 dir="auto">Install</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">dotnet tool install -g OneGTMLab.LeadScoring     <span class="pl-c"><span class="pl-c">#</span> command: leadscore</span>
+dotnet add package OneGTMLab.LeadScoring          <span class="pl-c"><span class="pl-c">#</span> use LeadScorer from code</span></pre></div>
+<h2 dir="auto">Rules</h2>
+<p dir="auto"><code class="notranslate">field:operator:value:points</code>, one per line; <code class="notranslate">#</code> starts a comment. Operators: <code class="notranslate">eq</code>, <code class="notranslate">contains</code> (case-insensitive), <code class="notranslate">gte</code>, <code class="notranslate">lte</code> (numbers).</p>
+<pre class="notranslate"><code class="notranslate">title:contains:vp:30
+employees:gte:200:25
+country:eq:US:10
+role:contains:intern:-40
+</code></pre>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">leadscore --rules rules.txt --lead <span class="pl-s"><span class="pl-pds">"</span>title=VP Sales;employees=250;country=US<span class="pl-pds">"</span></span>
+<span class="pl-c"><span class="pl-c">#</span> score 65 band B</span></pre></div>
+<p dir="auto">Bands default to A at 70 or more and B at 40 or more (<code class="notranslate">--a</code>, <code class="notranslate">--b</code> to change). Read what a good scoring model needs in the<br>
+<a href="https://www.onegtmlab.dev/glossary/lead-scoring">lead scoring glossary entry</a>.</p>
+<h2 dir="auto">Test</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">dotnet run --project tests</pre></div>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/lead-score-calculator-dotnet">github.com/jaizendra-netizen/lead-score-calculator-dotnet</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>
